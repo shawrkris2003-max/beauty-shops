@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeautyShop - Интернет-магазин косметики</title>
+    <!-- Bootstrap 4 CSS -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #d4a5a5;
+            --secondary-color: #8b6b6b;
+            --accent-color: #f8d7d7;
+            --dark-color: #5a4a4a;
+            --light-color: #fff9f9;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: #333;
+            background-color: #fff;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark-color);
+        }
+        
+        /* Header Styles */
+        .header-top {
+            background-color: var(--light-color);
+            padding: 10px 0;
+            border-bottom: 1px solid #f0e6e6;
+        }
+        
+        .header-bottom {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .logo:hover {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+        
+        .nav-link {
+            color: var(--dark-color) !important;
+            font-weight: 500;
+            padding: 15px 20px !important;
+            transition: color 0.3s;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary-color) !important;
+        }
+        
+        .header-icons a {
+            color: var(--dark-color);
+            margin-left: 15px;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        .header-icons a:hover {
+            color: var(--primary-color);
+        }
+        
+        /* Hero Section */
+        .hero-section {
+            background: linear-gradient(rgba(255, 249, 249, 0.9), rgba(255, 249, 249, 0.9)), url('https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            padding: 80px 0;
+            margin-bottom: 50px;
+        }
+        
+        .hero-title {
+            font-size: 48px;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .hero-subtitle {
+            font-size: 20px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .btn-beauty {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            border: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .btn-beauty:hover {
+            background-color: var(--secondary-color);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        /* Categories Section */
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 2px;
+            background-color: var(--primary-color);
+        }
+        
+        .category-card {
+            text-align: center;
+            margin-bottom: 30px;
+            transition: transform 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-img {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 3px solid var(--accent-color);
+        }
+        
+        .category-title {
+            font-size: 20px;
+            color: var(--dark-color);
+            margin-bottom: 10px;
+        }
+        
+        /* Products Section */
+        .product-card {
+            border: 1px solid #f0e6e6;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        .product-card:hover {
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+        
+        .product-img {
+            height: 250px;
+            object-fit: cover;
+            width: 100%;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .product-price {
+            color: var(--primary-color);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .old-price {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 16px;
+            margin-right: 10px;
+        }
+        
+        .product-rating {
+            color: #ffc107;
+            margin-bottom: 10px;
+        }
+        
+        .btn-add-to-cart {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 20px;
+            width: 100%;
+            transition: background-color 0.3s;
+        }
+        
+        .btn-add-to-cart:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        /* Sale Banner */
+        .sale-banner {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 60px 0;
+        }
+        
+        .sale-title {
+            font-size: 32px;
+            margin-bottom: 15px;
+        }
+        
+        /* About Author Section */
+        .about-author {
+            background-color: var(--light-color);
+            padding: 60px 0;
+            margin-top: 60px;
+        }
+        
+        .author-card {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+        
+        .author-avatar {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--accent-color);
+        }
+        
+        .author-name {
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+        
+        .author-title {
+            color: var(--primary-color);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+        
+        .contact-info {
+            margin-top: 20px;
+        }
+        
+        .contact-info i {
+            color: var(--primary-color);
+            width: 20px;
+            margin-right: 10px;
+        }
+        
+        /* Brands Section */
+        .brand-logo {
+            height: 80px;
+            filter: grayscale(100%);
+            opacity: 0.7;
+            transition: all 0.3s;
+        }
+        
+        .brand-logo:hover {
+            filter: grayscale(0);
+            opacity: 1;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--light-color);
+            padding: 60px 0 20px;
+            margin-top: 0;
+        }
+        
+        .footer-title {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+        }
+        
+        .footer-links a {
+            display: block;
+            color: #666;
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+        
+        .social-icons a {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 40px;
+            margin-right: 10px;
+            transition: all 0.3s;
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            margin-top: 30px;
+            border-top: 1px solid #f0e6e6;
+            color: #666;
+        }
+        
+        /* Store Address Section */
+        .store-address {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .store-title {
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+        
+        .map-placeholder {
+            background-color: #f8f9fa;
+            height: 250px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 768px) {
+            .hero-title {
+                font-size: 36px;
+            }
+            
+            .hero-subtitle {
+                font-size: 18px;
+            }
+            
+            .nav-link {
+                padding: 10px 15px !important;
+            }
+        }
+        
+        /* Запасные изображения через Placeholder.com */
+        .backup-img {
+            background-color: #f8f9fa;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #6c757d;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-top">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center">
+                            <i class="fas fa-phone-alt mr-2" style="color: var(--primary-color);"></i>
+                            <span>+7 (999) 123-45-67</span>
+                            <span class="mx-3">|</span>
+                            <i class="fas fa-envelope mr-2" style="color: var(--primary-color);"></i>
+                            <span>info@beautyshop.ru</span>
+                        </div>
+                    </div>
+                    <div class="col-md-6 text-right">
+                        <a href="#" class="mr-3">Доставка и оплата</a>
+                        <a href="#">О магазине</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="header-bottom">
+            <div class="container">
+                <nav class="navbar navbar-expand-lg navbar-light p-0">
+                    <a class="navbar-brand logo" href="#">BeautyShop</a>
+                    
+                    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    
+                    <div class="collapse navbar-collapse" id="navbarNav">
+                        <ul class="navbar-nav mx-auto">
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Главная</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Каталог</a>
+                            </li>
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle" href="#" id="navbarDropdown" data-toggle="dropdown">
+                                    Категории
+                                </a>
+                                <div class="dropdown-menu">
+                                    <a class="dropdown-item" href="#">Уход за лицом</a>
+                                    <a class="dropdown-item" href="#">Декоративная косметика</a>
+                                    <a class="dropdown-item" href="#">Уход за телом</a>
+                                    <a class="dropdown-item" href="#">Парфюмерия</a>
+                                    <a class="dropdown-item" href="#">Волосы</a>
+                                </div>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Акции</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#">Бренды</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" href="#about">О нас</a>
+                            </li>
+                        </ul>
+                        
+                        <div class="header-icons">
+                            <a href="#"><i class="fas fa-search"></i></a>
+                            <a href="#"><i class="fas fa-user"></i></a>
+                            <a href="#"><i class="fas fa-heart"></i></a>
+                            <a href="#"><i class="fas fa-shopping-cart"></i></a>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <h1 class="hero-title">Красота начинается здесь</h1>
+                    <p class="hero-subtitle">Откройте для себя лучшую косметику от мировых брендов с доставкой по всей России</p>
+                    <a href="#" class="btn btn-beauty">Перейти в каталог</a>
+                </div>
+                <div class="col-lg-6">
+                    <!-- Используем placeholder если основное изображение не грузится -->
+                    <div style="background-color: #f8f9fa; height: 400px; border-radius: 8px; display: flex; align-items: center; justify-content: center;">
+                        <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" 
+                             alt="Косметика" 
+                             class="img-fluid rounded shadow"
+                             style="max-height: 400px; object-fit: cover;"
+                             onerror="this.style.display='none'; this.parentElement.innerHTML='<h4 class=\"text-center text-muted\">Косметика и уход</h4>';">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2 class="section-title">Категории товаров</h2>
+            
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card">
+                        <!-- Уход за лицом -->
+                        <div class="category-img backup-img" style="background-color: #f8d7d7;">
+                            <span style="color: #8b6b6b;">Уход за лицом</span>
+                        </div>
+                        <h4 class="category-title">Уход за лицом</h4>
+                        <a href="#" class="btn btn-outline-primary">Смотреть</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card">
+                        <!-- Декоративная косметика -->
+                        <div class="category-img backup-img" style="background-color: #d4a5a5;">
+                            <span style="color: white;">Декоративная косметика</span>
+                        </div>
+                        <h4 class="category-title">Декоративная косметика</h4>
+                        <a href="#" class="btn btn-outline-primary">Смотреть</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card">
+                        <!-- Уход за телом -->
+                        <div class="category-img backup-img" style="background-color: #f0e6e6;">
+                            <span style="color: #5a4a4a;">Уход за телом</span>
+                        </div>
+                        <h4 class="category-title">Уход за телом</h4>
+                        <a href="#" class="btn btn-outline-primary">Смотреть</a>
+                    </div>
+                </div>
+                
+                <div class="col-md-3 col-sm-6">
+                    <div class="category-card">
+                        <!-- Парфюмерия -->
+                        <div class="category-img backup-img" style="background-color: #e8c8c8;">
+                            <span style="color: #5a4a4a;">Парфюмерия</span>
+                        </div>
+                        <h4 class="category-title">Парфюмерия</h4>
+                        <a href="#" class="btn btn-outline-primary">Смотреть</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Products -->
+    <section class="products-section py-5">
+        <div class="container">
+            <h2 class="section-title">Популярные товары</h2>
+            
+            <div class="row">
+                <!-- Product 1 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="position-relative">
+                            <div class="product-img backup-img" style="background-color: #f8d7d7; display: flex; align-items: center; justify-content: center;">
+                                <div class="text-center">
+                                    <i class="fas fa-spa fa-3x mb-3" style="color: #8b6b6b;"></i>
+                                    <h5 style="color: #5a4a4a;">Увлажняющий крем</h5>
+                                </div>
+                            </div>
+                            <span class="badge badge-danger position-absolute" style="top: 10px; left: 10px;">-20%</span>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Увлажняющий крем для лица</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ml-2">(45)</span>
+                            </div>
+                            <div class="product-price">
+                                <span class="old-price">2 500 ₽</span>
+                                <span>2 000 ₽</span>
+                            </div>
+                            <button class="btn btn-add-to-cart">
+                                <i class="fas fa-shopping-cart mr-2"></i>В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img backup-img" style="background-color: #f0e6e6; display: flex; align-items: center; justify-content: center;">
+                            <div class="text-center">
+                                <i class="fas fa-eye fa-3x mb-3" style="color: #d4a5a5;"></i>
+                                <h5 style="color: #5a4a4a;">Тушь для ресниц</h5>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Тушь для ресниц объемная</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="far fa-star"></i>
+                                <span class="ml-2">(38)</span>
+                            </div>
+                            <div class="product-price">1 200 ₽</div>
+                            <button class="btn btn-add-to-cart">
+                                <i class="fas fa-shopping-cart mr-2"></i>В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="position-relative">
+                            <div class="product-img backup-img" style="background-color: #e8c8c8; display: flex; align-items: center; justify-content: center;">
+                                <div class="text-center">
+                                    <i class="fas fa-kiss-wink-heart fa-3x mb-3" style="color: #8b6b6b;"></i>
+                                    <h5 style="color: #5a4a4a;">Матовые помады</h5>
+                                </div>
+                            </div>
+                            <span class="badge badge-success position-absolute" style="top: 10px; left: 10px;">NEW</span>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Помада матовая, набор 3 шт</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span class="ml-2">(52)</span>
+                            </div>
+                            <div class="product-price">2 800 ₽</div>
+                            <button class="btn btn-add-to-cart">
+                                <i class="fas fa-shopping-cart mr-2"></i>В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Product 4 -->
+                <div class="col-lg-3 col-md-6">
+                    <div class="product-card">
+                        <div class="product-img backup-img" style="background-color: #f8d7d7; display: flex; align-items: center; justify-content: center;">
+                            <div class="text-center">
+                                <i class="fas fa-wind fa-3x mb-3" style="color: #d4a5a5;"></i>
+                                <h5 style="color: #5a4a4a;">Женский парфюм</h5>
+                            </div>
+                        </div>
+                        <div class="product-info">
+                            <h5 class="product-title">Женский парфюм "Нежность"</h5>
+                            <div class="product-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span class="ml-2">(67)</span>
+                            </div>
+                            <div class="product-price">5 500 ₽</div>
+                            <button class="btn btn-add-to-cart">
+                                <i class="fas fa-shopping-cart mr-2"></i>В корзину
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sale Banner -->
+    <section class="sale-section">
+        <div class="container">
+            <div class="sale-banner">
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <h3 class="sale-title">Скидка 25% на первую покупку</h3>
+                        <p>Зарегистрируйтесь на сайте и получите скидку на первый заказ. Акция действует до 30 ноября.</p>
+                    </div>
+                    <div class="col-md-4 text-right">
+                        <button class="btn btn-light btn-lg">Получить скидку</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Author Section -->
+    <section id="about" class="about-author">
+        <div class="container">
+            <h2 class="section-title">Об авторе и магазине</h2>
+            
+            <div class="row">
+                <div class="col-lg-4 mb-4">
+                    <div class="author-card">
+                        <div class="author-avatar backup-img" style="background-color: #f8d7d7; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-user fa-4x" style="color: #8b6b6b;"></i>
+                        </div>
+                        <h3 class="author-name">Кристина Мажарова</h3>
+                        <p class="author-title">Основатель и владелец BeautyShop</p>
+                        <p>Профессиональный косметолог с 10-летним опытом работы. Создала BeautyShop, чтобы делиться лучшей косметикой с жителями Самары и всей России.</p>
+                        
+                        <div class="contact-info">
+                            <p><i class="fas fa-map-marker-alt"></i> Самара, Россия</p>
+                            <p><i class="fas fa-envelope"></i> kristina@beautyshop.ru</p>
+                            <p><i class="fas fa-phone"></i> +7 (999) 123-45-67</p>
+                        </div>
+                        
+                        <div class="social-icons mt-4">
+                            <a href="#"><i class="fab fa-vk"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-8">
+                    <div class="store-address">
+                        <h3 class="store-title">Наш магазин в Самаре</h3>
+                        <p><strong>Адрес:</strong> г. Самара, ул. Московское шоссе, 15, ТЦ "Московский", 2 этаж</p>
+                        <p><strong>Режим работы:</strong> Пн-Пт: 10:00-20:00, Сб-Вс: 10:00-19:00</p>
+                        <p><strong>Телефон магазина:</strong> +7 (846) 123-45-67</p>
+                        
+                        <div class="map-placeholder">
+                            <div class="text-center">
+                                <i class="fas fa-map-marked-alt fa-3x mb-3" style="color: var(--primary-color);"></i>
+                                <h5>Магазин BeautyShop в Самаре</h5>
+                                <p class="text-muted">Московское шоссе, 15, ТЦ "Московский"</p>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <h5>Как добраться:</h5>
+                            <ul>
+                                <li>Метро: станция "Московская"</li>
+                                <li>Автобусы: №1, №23, №47 до остановки "ТЦ Московский"</li>
+                                <li>Трамвай: №3, №5 до остановки "Московское шоссе"</li>
+                                <li>Парковка: бесплатная на территории ТЦ</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Brands Section -->
+    <section class="brands-section py-5">
+        <div class="container">
+            <h2 class="section-title">Наши бренды</h2>
+            
+            <div class="row align-items-center">
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <div class="brand-logo backup-img" style="height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-weight: bold; color: #5a4a4a;">ESTÉE LAUDER</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <div class="brand-logo backup-img" style="height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-weight: bold; color: #5a4a4a;">CHANEL</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <div class="brand-logo backup-img" style="height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-weight: bold; color: #5a4a4a;">DIOR</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 text-center mb-4">
+                    <div class="brand-logo backup-img" style="height: 50px; display: flex; align-items: center; justify-content: center;">
+                        <span style="font-weight: bold; color: #5a4a4a;">LANCÔME</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-5">
+                    <h5 class="footer-title">BeautyShop</h5>
+                    <p>Интернет-магазин качественной косметики от мировых брендов. Основатель - Кристина Мажарова. Мы предлагаем только оригинальную продукцию с гарантией качества.</p>
+                    <div class="social-icons mt-4">
+                        <a href="#"><i class="fab fa-vk"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-telegram-plane"></i></a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-6 mb-5">
+                    <h5 class="footer-title">Категории</h5>
+                    <div class="footer-links">
+                        <a href="#">Уход за лицом</a>
+                        <a href="#">Декоративная косметика</a>
+                        <a href="#">Уход за телом</a>
+                        <a href="#">Парфюмерия</a>
+                        <a href="#">Волосы</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <h5 class="footer-title">Покупателям</h5>
+                    <div class="footer-links">
+                        <a href="#">Доставка и оплата</a>
+                        <a href="#">Возврат и обмен</a>
+                        <a href="#">Акции и скидки</a>
+                        <a href="#">Бонусная программа</a>
+                        <a href="#">Подарочные сертификаты</a>
+                    </div>
+                </div>
+                
+                <div class="col-lg-3 col-md-6 mb-5">
+                    <h5 class="footer-title">Контакты</h5>
+                    <div class="footer-links">
+                        <p><i class="fas fa-map-marker-alt mr-2"></i> г. Самара, ул. Московское шоссе, 15</p>
+                        <p><i class="fas fa-phone mr-2"></i> +7 (846) 123-45-67</p>
+                        <p><i class="fas fa-envelope mr-2"></i> info@beautyshop.ru</p>
+                        <p><i class="fas fa-clock mr-2"></i> Пн-Пт: 10:00-20:00</p>
+                        <p><i class="fas fa-user mr-2"></i> Основатель: Кристина Мажарова</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="row">
+                <div class="col">
+                    <div class="copyright">
+                        <p>&copy; 2023 BeautyShop. Все права защищены.</p>
+                        <p class="small">Основатель и владелец: Кристина Мажарова. г. Самара</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS and dependencies -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.5.4/dist/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    
+    <script>
+        // Плавная прокрутка
+        $(document).ready(function(){
+            $('a[href^="#"]').on('click', function(event) {
+                if (this.hash !== "") {
+                    event.preventDefault();
+                    const hash = this.hash;
+                    $('html, body').animate({
+                        scrollTop: $(hash).offset().top - 100
+                    }, 800);
+                }
+            });
+            
+            // Добавление товара в корзину
+            $('.btn-add-to-cart').click(function() {
+                const productTitle = $(this).closest('.product-card').find('.product-title').text();
+                const productPrice = $(this).closest('.product-card').find('.product-price').text().split('₽')[0].trim();
+                
+                // Анимация кнопки
+                $(this).html('<i class="fas fa-check mr-2"></i>Добавлено');
+                $(this).removeClass('btn-add-to-cart').addClass('btn-success');
+                
+                // Возвращаем исходный вид через 2 секунды
+                setTimeout(() => {
+                    $(this).html('<i class="fas fa-shopping-cart mr-2"></i>В корзину');
+                    $(this).removeClass('btn-success').addClass('btn-add-to-cart');
+                }, 2000);
+                
+                // Можно добавить логику добавления товара в корзину
+                console.log(`Товар добавлен в корзину: ${productTitle} за ${productPrice}₽`);
+            });
+            
+            // Отслеживание скролла для фиксированного header
+            $(window).scroll(function() {
+                if ($(this).scrollTop() > 100) {
+                    $('.header-bottom').addClass('fixed-top shadow').css('top', '0');
+                    $('body').css('padding-top', $('.header-bottom').outerHeight() + 'px');
+                } else {
+                    $('.header-bottom').removeClass('fixed-top shadow');
+                    $('body').css('padding-top', '0');
+                }
+            });
+            
+            // Проверка загрузки изображений
+            function checkImages() {
+                $('img').each(function() {
+                    const img = $(this);
+                    if (img[0].complete && img.naturalHeight === 0) {
+                        // Изображение не загрузилось
+                        img.hide();
+                        const backupDiv = $('<div>').addClass('backup-img')
+                            .css({
+                                'width': img.width() || '100%',
+                                'height': img.height() || '200px',
+                                'display': 'flex',
+                                'align-items': 'center',
+                                'justify-content': 'center'
+                            })
+                            .html('<span style="color: #6c757d;">Изображение</span>');
+                        img.after(backupDiv);
+                    }
+                });
+            }
+            
+            // Проверяем изображения после загрузки страницы
+            setTimeout(checkImages, 1000);
+            
+            // Инициализация всплывающих подсказок
+            $('[data-toggle="tooltip"]').tooltip();
+        });
+    </script>
+</body>
+</html>
